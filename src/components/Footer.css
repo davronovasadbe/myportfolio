@@ -1,0 +1,355 @@
+/* ==============================
+   FOOTER — Premium Dark UI
+   ============================== */
+
+.footer {
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial glow behind footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse at center bottom,
+    rgba(0, 212, 255, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Top neon separator ── */
+.footer-top-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--neon-blue) 40%,
+    var(--neon-cyan) 60%,
+    transparent 100%
+  );
+  opacity: 0.35;
+  position: relative;
+}
+
+/* ── Main grid layout ── */
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 56px;
+  padding: 64px 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Brand column ── */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-logo {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  transition: var(--transition);
+}
+
+.footer-logo .logo-bracket {
+  color: var(--neon-blue);
+  transition: var(--transition);
+}
+
+.footer-logo:hover .logo-name {
+  color: var(--neon-blue);
+}
+
+.footer-logo:hover .logo-bracket {
+  text-shadow: 0 0 12px var(--neon-blue);
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 260px;
+}
+
+/* Small status pill under tagline */
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 100px;
+  background: rgba(16, 185, 129, 0.07);
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.footer-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: footerPulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes footerPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.25);
+  }
+}
+
+.footer-status-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #10b981;
+  letter-spacing: 0.5px;
+}
+
+/* ── Column headings ── */
+.footer-nav-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 22px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footer-nav-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 1px;
+  background: var(--neon-blue);
+  opacity: 0.6;
+}
+
+/* ── Navigation links ── */
+.footer-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-nav a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Arrow indicator on hover */
+.footer-nav a::before {
+  content: "→";
+  font-size: 12px;
+  color: var(--neon-blue);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: var(--transition);
+}
+
+.footer-nav a:hover {
+  color: var(--text-primary);
+  transform: translateX(8px);
+}
+
+.footer-nav a:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Social links ── */
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.footer-social svg {
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.footer-social:hover {
+  color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.06);
+  border-color: rgba(0, 212, 255, 0.15);
+  transform: translateX(4px);
+}
+
+.footer-social:hover svg {
+  filter: drop-shadow(0 0 6px var(--neon-blue));
+}
+
+/* ── Bottom bar ── */
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border-glass);
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.copyright {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.footer-built {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-built .neon-text {
+  position: relative;
+}
+
+/* Heart beat on the emoji */
+.footer-heart {
+  display: inline-block;
+  animation: heartBeat 1.8s ease-in-out infinite;
+  color: #f43f5e;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.25);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+/* ── Light mode overrides ── */
+[data-theme="light"] .footer::before {
+  background: radial-gradient(
+    ellipse at center bottom,
+    rgba(0, 112, 243, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .footer-social:hover {
+  background: rgba(0, 112, 243, 0.06);
+  border-color: rgba(0, 112, 243, 0.15);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-tagline {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 0 36px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-social {
+    flex: 1;
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding: 18px 0;
+  }
+}
+/* https://www.youtube.com/watch?v=5TiFbfobA9k
+https://www.youtube.com/watch?v=IREsEEhYE0Y
+https://www.youtube.com/watch?v=1sUFFrGqPXc 
+https://www.youtube.com/watch?v=m_mj7cOpb_I*/
